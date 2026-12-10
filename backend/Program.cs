@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
@@ -101,17 +102,58 @@ builder.Services.AddAuthorizationBuilder()
     .AddPolicy(AuthorizationPolicies.NoteOwner, policy =>
         policy.RequireAuthenticatedUser().RequireRole("Employee").AddRequirements(new NoteOwnerRequirement()));
 
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>()?
+    .Where(o => !string.IsNullOrWhiteSpace(o))
+    .ToHashSet(StringComparer.OrdinalIgnoreCase)
+    ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+var envOrigins = Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS");
+if (!string.IsNullOrWhiteSpace(envOrigins))
+{
+    foreach (var origin in envOrigins.Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        allowedOrigins.Add(origin);
+    }
+}
+
+allowedOrigins.Add("http://localhost:5173");
+allowedOrigins.Add("http://127.0.0.1:5173");
+
+var allowVercelOrigins = builder.Configuration.GetValue("Cors:AllowVercelOrigins", true);
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.SetIsOriginAllowed(origin =>
+        {
+            if (allowedOrigins.Contains(origin)) return true;
+            if (allowVercelOrigins
+                && Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+                && uri.Scheme == Uri.UriSchemeHttps
+                && uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+            return false;
+        })
+        .AllowAnyHeader()
+        .AllowAnyMethod();
     });
 });
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 await DbInitializer.InitializeAsync(app.Services);
 
