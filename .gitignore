@@ -1,9 +1,11 @@
 # .NET / Visual Studio
 backend/bin/
 backend/obj/
+backend/publish/
 backend/.vs/
 *.user
 *.suo
+*.zip
 
 # Uploaded user assets
 backend/wwwroot/uploads/
