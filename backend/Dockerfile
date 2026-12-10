@@ -10,9 +10,8 @@ RUN dotnet publish "UpsEmployeePortal.Api.csproj" -c Release -o /app/publish /p:
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 EXPOSE 8080
-ENV ASPNETCORE_URLS=http://+:8080
 
 COPY --from=build /app/publish .
 RUN mkdir -p /app/wwwroot/uploads/profiles
 
-ENTRYPOINT ["dotnet", "UpsEmployeePortal.Api.dll"]
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-8080} exec dotnet UpsEmployeePortal.Api.dll"]
