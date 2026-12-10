@@ -174,6 +174,13 @@ app.UseStaticFiles(new StaticFileOptions
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGet("/", () => Results.Ok(new
+{
+    service = "UPS Employee Portal API",
+    status = "running",
+    health = "/api/health",
+    frontend = "https://ups-employee-portal.vercel.app"
+}));
 app.MapGet("/api/health", () => Results.Ok(new { status = "healthy" }));
 app.MapControllers();
 
