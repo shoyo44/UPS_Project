@@ -1,14 +1,31 @@
-# Employee Portal
+<div align="center">
 
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=000)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=fff)
-![MSSQL](https://img.shields.io/badge/Database-MSSQL%202025%20%2F%20LocalDB-CC2927?style=flat-square&logo=microsoftsqlserver)
-![Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?style=flat-square&logo=vercel)
-![MonsterASP](https://img.shields.io/badge/Backend%20%26%20DB-MonsterASP.NET-1D4ED8?style=flat-square)
-![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20RBAC-059669?style=flat-square)
+# UPS Employee Portal · Admin & Employee Management Platform
+*Role-Based Employee Registration, Task CRUD & Profile Management on Cloud Infrastructure*
 
-A full-stack **Admin & Employee Portal** built with **ASP.NET Core 10 Web API**, **React.js (Vite)**, and **Microsoft SQL Server (MSSQL)** featuring JWT authentication, role-based & resource-ownership authorization, employee task management, profile picture uploads, and activity auditing.
+<p>
+  <img src="https://img.shields.io/badge/BACKEND-ASP.NET%20CORE%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core 10" />
+  <img src="https://img.shields.io/badge/FRONTEND-REACT%2019%20%2B%20VITE-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/DATABASE-MSSQL%202025%20%2F%20LOCALDB-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="MSSQL 2025" />
+  <img src="https://img.shields.io/badge/AUTH-JWT%20%2B%20RBAC%20%2B%20PBKDF2-059669?style=for-the-badge" alt="JWT RBAC" />
+  <img src="https://img.shields.io/badge/HOSTING-VERCEL%20%2B%20MONSTERASP.NET-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel and MonsterASP.NET" />
+</p>
+
+<p>
+  <a href="https://ups-employee-portal.vercel.app">🌐 Live Cloud Web App</a> •
+  <a href="https://emloyeemanagement.runasp.net">⚙️ Live Backend API</a> •
+  <a href="./UPS_Employee_Portal_Source_Code.pdf">📄 Source Code Report (PDF)</a> •
+  <a href="./UPS_Employee_Portal_Source_Code.docx">📝 Word Docs (DOCX)</a> •
+  <a href="./ARCHITECTURE.md">📐 System Architecture</a>
+</p>
+
+</div>
+
+---
+
+**UPS Employee Portal** is a full-stack Admin and Employee management platform built with **ASP.NET Core 10 Web API**, **React.js (Vite)**, and **Microsoft SQL Server (MSSQL)**. Administrators sign in to register employees (without admin CRUD), while employees authenticate with JWT tokens to manage tasks on **Home**, update details and profile pictures on **Profile**, track security activity logs, and sign out securely.
 
 ---
 
@@ -17,10 +34,10 @@ A full-stack **Admin & Employee Portal** built with **ASP.NET Core 10 Web API**,
 | Component | Platform | Live URL / Endpoint | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Frontend (SPA)** | **Vercel** | https://ups-employee-portal.vercel.app | React.js + Vite user interface (`Root Directory: frontend`) |
-| **Backend (Web API)** | **MonsterASP.NET** | https://emloyeemanagement.runasp.net | ASP.NET Core 10 REST API hosted on Windows IIS |
+| **Backend (Web API)** | **MonsterASP.NET** | https://emloyeemanagement.runasp.net | ASP.NET Core 10 REST API (`GET /` status + `/api/...` routes) |
 | **API Health Check** | **MonsterASP.NET** | https://emloyeemanagement.runasp.net/api/health | Live server status check (`{"status":"healthy"}`) |
 | **Database** | **MonsterASP.NET** | `db86622.databaseasp.net` (`db86622`) | Cloud SQL Server 2025 (MSSQL) database |
-| **Source Repository** | **GitHub** | https://github.com/shoyo44/UPS_Project | Full backend, frontend, database schema, and docs |
+| **Source Repository** | **GitHub** | https://github.com/shoyo44/UPS_Project | Full backend, frontend, schema, Word/PDF docs & architecture |
 
 > Detailed system diagrams, ER schema, and authorization sequences are in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
@@ -95,7 +112,7 @@ flowchart LR
      }
    }
    ```
-5. **Verify:** Open `https://emloyeemanagement.runasp.net/api/health` → `{"status":"healthy"}`. On first startup, `DbInitializer` creates `Admins`, `Employees`, `EmployeeNotes`, and `ActivityLogs` and seeds `admin` / `Admin@123`.
+5. **Verify:** Open `https://emloyeemanagement.runasp.net/` and `https://emloyeemanagement.runasp.net/api/health`. On first startup, `DbInitializer` creates `Admins`, `Employees`, `EmployeeNotes`, and `ActivityLogs` and seeds `admin` / `Admin@123`.
 
 ---
 
@@ -103,6 +120,7 @@ flowchart LR
 
 | Method | Endpoint | Authorization | Description |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/` | Public | API status, health path, and frontend link |
 | `GET` | `/api/health` | Public | Health check endpoint (`{"status":"healthy"}`) |
 | `POST` | `/api/auth/admin/login` | Public | Authenticate Admin & issue JWT |
 | `POST` | `/api/auth/employee/login` | Public | Authenticate Employee & issue JWT |
