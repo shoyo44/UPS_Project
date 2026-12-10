@@ -42,7 +42,6 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **Vercel** | React.js + Vite Frontend (`frontend/`) | Instant global CDN, automatic GitHub CI/CD deploys from `main`, HTTPS, and clean SPA routing | `Root Directory: frontend`, [vercel.json](./frontend/vercel.json) SPA rewrite (`/(.*) -> /index.html`), `VITE_API_URL=https://emloyeemanagement.runasp.net` |
 | **MonsterASP.NET** | ASP.NET Core 10 Web API (`backend/`) & MSSQL 2025 | Vercel does not run ASP.NET Core or MSSQL; MonsterASP.NET provides free `.NET 10` Windows IIS hosting, Let's Encrypt HTTPS, persistent disk for uploaded profile pictures, and co-located SQL Server 2025 in the EU datacenter | `.NET 10` (`net10.0`), 64-bit App Pool, IIS `AspNetCoreModuleV2` (`web.config`), Let's Encrypt SSL, `Cors:AllowVercelOrigins=true`, `ForwardedHeaders` |
-| **Render (Optional Alt.)** | Dockerized API (`backend/Dockerfile`) | Alternative container hosting blueprint if paired with an external cloud MSSQL server | [render.yaml](./render.yaml) & [backend/Dockerfile](./backend/Dockerfile) with dynamic `$PORT` binding |
 
 ---
 
@@ -134,7 +133,6 @@ UPS_Project/
 │   ├── DTOs/                   # Request/response DTOs with data annotations
 │   ├── Models/                 # Admin, Employee, EmployeeNote, ActivityLog
 │   ├── Services/               # JwtTokenService, PasswordService, ActivityLogService
-│   ├── Dockerfile              # Multi-stage .NET 10 container image (for Render/Docker)
 │   ├── appsettings.json        # LocalDB connection string, JWT & CORS config
 │   └── Program.cs              # Auth, Policies, CORS, ForwardedHeaders, StaticFiles
 ├── frontend/
@@ -148,8 +146,9 @@ UPS_Project/
 │   └── package.json
 ├── database/
 │   └── schema.sql              # Standalone MSSQL DDL script
-├── render.yaml                 # Optional Render Blueprint for Docker deployment
 ├── ARCHITECTURE.md             # System architecture, ER & sequence diagrams
+├── UPS_Employee_Portal_Source_Code.docx
+├── UPS_Employee_Portal_Source_Code.pdf
 └── README.md
 ```
 

@@ -23,7 +23,3 @@ frontend/.vite/
 # OS files
 .DS_Store
 Thumbs.db
-
-# Generated export documents
-*.docx
-*.pdf
